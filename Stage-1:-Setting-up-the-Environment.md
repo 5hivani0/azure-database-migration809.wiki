@@ -1,0 +1,2 @@
+1.  Created a GitHub Repository, and this Wiki to document the development of this project.
+2.  Set up an Azure account with login credentials that will be used throughout this project, ensuring accessibility and authorisation for project-related activities on the Azure platform.  
