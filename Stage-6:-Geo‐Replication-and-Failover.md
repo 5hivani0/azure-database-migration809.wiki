@@ -1,7 +1,17 @@
+## Overview ##  
+The implementation of geo-replication for the Azure SQL Database, coupled with thorough testing of failover and failback mechanisms, was driven by the need to enhance the resilience and availability of the production environment. By setting up a synchronized replica in a secondary region, the strategy aimed to ensure data redundancy and continuity in the face of unforeseen disruptions or regional outages. The subsequent testing of failover mechanisms provided valuable insights into the system's responsiveness, validating its ability to maintain continuous data availability and minimize downtime during planned or unplanned events. The benefits of these measures lie in the increased reliability of the production environment, offering a robust failover strategy that safeguards against potential disruptions and maintains data integrity through seamless transitions between regions. This proactive approach ensures business continuity and mitigates the impact of unforeseen events on critical operations.  
+  
+## Steps Taken ##  
 1. Setting up Geo-replication for the Azure SQL Database
-    - I set up geo-replication for my production Azure SQL Database by creating a synchronised replica of my primary database, with the creation of a replication server, with a location set to (US) East US, with SQL authentication.
+- I first selected my database I wanted to replicate (Production-database-restored) through my **Azure SQL Database** dashboard.
+- I then clicked on **Replicas** under **Data Management**, and clicked **Create replica**.
+- I then clicked **Create new** under **Server** to create a new server located in (US) EAST US, will be the secondary region where the database will be replicated. 
+- I then provisioned the SQL log in credentials for my new replication server for SQL authentication.
+- Then selected ***Review + create** and then **Create** to initiate the replication process.  
 2. Testing Failover and Failback
-    - Carried out a planned failover to the secondary region to evaluate the availability and data consistency of the failover database.
-    - This was to provide insight into the failover mechanisms and to assess that there will be continous data availability and minimised downtime in the case of unforeseen disruptions.
-    - Verified the failover had been successful and the database had been transferred over with no issues.
-    - Performed a tailback to the primary region to demonstrate the cyclical nature of my failover strategy.
+- I navigated to the SQL server associated with my primary database, then selected **Failover groups** under **Data management** and selected **Add group** to create a new failover group.
+- I then selected my secondary server which I had just created, and left the rest of the setting as default and clicked **Create**.
+- Then I navigated to my **Azure SQL Server** where my secondary/ replication database resides, and accessed my failover group page.
+- To initiate a planned failover (without data loss), I clicked the **Failover** button from the task pane to fail over my failover group containing my database, and then clicked **Yes**. 
+- Verified the failover had been successful, that the primary and secondary roles of my two servers had swapped and the database had been transferred over with no issues.
+- I then performed a tailback to the primary region, by selecting **Failover** again, so that the servers are back to their original roles, and to demonstrate the cyclical nature of my failover strategy.
