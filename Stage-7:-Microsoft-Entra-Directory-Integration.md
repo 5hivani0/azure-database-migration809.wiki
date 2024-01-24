@@ -9,12 +9,12 @@ The adoption of Microsoft Entra ID authentication for the Azure SQL Database and
 - I then tested my ability to connect to the production database using my Microsoft Entra credentials in Azure Data Studio.  
   
 2. Creating a Read-Only User
-- I created a new user in Microsoft Entra ID.
+- I created a new user in Microsoft Entra ID.     
 - After connecting to the production database using my Microsoft Entra Admin credentials, I assigned the `db_datareader` role to the new user I created, so that they are granted read-only privileges.
 - This was done by executing the the following query template, filled with the necessary information:  
 ```SQL
-CREATE USER [DB_Reader@yourdomain.com] FROM EXTERNAL PROVIDER;
-ALTER ROLE db_datareader ADD MEMBER [DB_Reader@yourdomain.com];
+CREATE USER [DB_Reader_Username@mydomain.com] FROM EXTERNAL PROVIDER;
+ALTER ROLE db_datareader ADD MEMBER [DB_Reader_Username@ymydomain.com];
 ```  
 - Verified the assigned role given to the user by reconnecting to the production database using Azure Data Studio and the new read-only user credentials, to then test that the user can only perform tasks that they have been permitted to do.  
 - For example the read-only user being able to execute the following query:  
