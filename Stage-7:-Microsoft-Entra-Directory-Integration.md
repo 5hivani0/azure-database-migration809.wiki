@@ -5,25 +5,29 @@ The adoption of Microsoft Entra ID authentication for the Azure SQL Database and
   
 1. Configuring Microsoft Entra ID for Azure SQL Database
 - I enabled Microsoft Entra ID authentication by going to my SQL Server hosting my Azure SQL production database and under **Security**, I clicked **Microsoft Entra**.
-- I then clicked **Set admin** and designated myself as the Microsoft Entra admin with privileged permissions for user management and access control
+- I then clicked **Set admin** and designated myself as the Microsoft Entra admin with privileged permissions for user management and access control  
+![microsoft entra](https://github.com/5hivani0/azure-database-migration809/assets/149093767/b073d202-0f1f-43aa-ac43-ffdabb55c293)
+  
 - I then tested my ability to connect to the production database using my Microsoft Entra credentials in Azure Data Studio.  
+![connect using admin](https://github.com/5hivani0/azure-database-migration809/assets/149093767/283814b8-b822-4a6f-a53a-b85af608ab08)
+  
   
 2. Creating a Read-Only User
-- I created a new user in Microsoft Entra ID.     
+- I created a new user in Microsoft Entra ID.  
+![db reader](https://github.com/5hivani0/azure-database-migration809/assets/149093767/c64f7a9f-ec43-47de-9fb9-6060f46af757)
+     
 - After connecting to the production database using my Microsoft Entra Admin credentials, I assigned the `db_datareader` role to the new user I created, so that they are granted read-only privileges.
-- This was done by executing the the following query template, filled with the necessary information:  
+- This was done by executing the the following query:  
 ```SQL
-CREATE USER [DB_Reader_Username@mydomain.com] FROM EXTERNAL PROVIDER;
-ALTER ROLE db_datareader ADD MEMBER [DB_Reader_Username@ymydomain.com];
+CREATE USER [DB_Reader_Shivani@aicoreusers.onmicrosoft.com] FROM EXTERNAL PROVIDER;
+ALTER ROLE db_datareader ADD MEMBER [DB_Reader_Shivani@aicoreusers.onmicrosoft.com];
 ```  
 - Verified the assigned role given to the user by reconnecting to the production database using Azure Data Studio and the new read-only user credentials, to then test that the user can only perform tasks that they have been permitted to do.  
-- For example the read-only user being able to execute the following query:  
-```SQL
-SELECT TOP (1000)
-FROM Production;
-```  
-- But being unable to execute queries that modify the data, such as the following query:
-```SQL
-DELETE TOP (1)
-FROM Production;
-```  
+![db reader connect](https://github.com/5hivani0/azure-database-migration809/assets/149093767/31fd047b-df8f-4f3c-9ff3-8810ab388308)
+  
+- For example the read-only user being able to execute the following query to read:  
+![db reader read](https://github.com/5hivani0/azure-database-migration809/assets/149093767/f116014d-79d2-449a-a0a0-f1259abdf1c5)
+  
+- But being unable to execute queries that modify the data, such as the following query:  
+![dbreader denied modification](https://github.com/5hivani0/azure-database-migration809/assets/149093767/5290fc1a-3666-4679-9e5a-4cf877b7b8c4)
+
